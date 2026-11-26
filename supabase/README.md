@@ -1,6 +1,6 @@
 # 正式双账户配置
 
-使用项目专属 Supabase 实例。正式入口支持登录、照片打卡、审核、装备购买和金币流水。试玩入口 /demo 使用独立的内存数据。照片提交额外使用仅服务端可读的 SUPABASE_SECRET_KEY。不要提供密码或 service_role key 给聊天或 Git 仓库。
+使用项目专属 Supabase 实例。正式入口支持登录、照片打卡、审核、装备购买和金币流水。照片提交额外使用仅服务端可读的 SUPABASE_SECRET_KEY。不要提供密码或 service_role key 给聊天或 Git 仓库。
 
 1. 在 Supabase Dashboard → Authentication 关闭 Allow new users to sign up，同时关闭匿名登录。保持 Email/password 登录可用。本地 CLI 的 config.toml 同样关闭注册。Hosted 配置需要在 Dashboard 单独设置。
 2. 用 SQL Editor 按顺序各执行一次 migrations 下的 001_game、002_economy、003_rewards 三份 SQL（按文件名升序）；已完成 Phase 3 的项目只需运行 202611180003_rewards.sql，或在已关联的 Supabase CLI 工作目录运行 supabase db push。不要混用两种迁移记录方式。迁移创建 S1 目录、两种角色、默认零余额、RLS 及私有 checkin-evidence 存储桶。

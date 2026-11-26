@@ -8,11 +8,18 @@ export async function signIn(form: FormData) {
     email: String(form.get("email") ?? "").trim(),
     password: String(form.get("password") ?? ""),
   });
-  if (error) redirect("/login?error=login");
+  if (error) {
+    const reasons: Record<string, string> = {
+      invalid_credentials: "credentials",
+      email_not_confirmed: "confirmation",
+      over_request_rate_limit: "rate",
+    };
+    redirect("/login?error=" + (reasons[error.code ?? ""] ?? "login"));
+  }
   const p = await profile();
   if (!p) {
     await db.auth.signOut({ scope: "local" });
-    redirect("/login?error=login");
+    redirect("/login?error=access");
   }
   redirect(p.role === "admin" ? "/sponsor" : "/room");
 }

@@ -1,0 +1,130 @@
+.welcome-room {
+  min-height: 100svh;
+  max-width: none;
+  padding: clamp(24px, 6vw, 90px);
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 410px);
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #e8c9a8 url("/art/toronto.webp") center/cover;
+}
+.welcome-room:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent 25%, #63402042);
+}
+.welcome-scene {
+  align-self: stretch;
+  position: relative;
+}
+.welcome-scene img {
+  position: absolute;
+  bottom: 4%;
+  left: 45%;
+  transform: translateX(-50%);
+  height: min(66vh, 590px);
+  max-width: 95%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 3px #5a311c35);
+}
+.welcome-letter {
+  background: #fff8eaf7;
+  color: #513321;
+  border: 1px solid #dbb38a;
+  border-radius: 30px;
+  padding: clamp(26px, 3.2vw, 50px);
+  box-shadow:
+    0 12px 40px #54341f33,
+    inset 0 0 0 5px #fffdf5;
+}
+.welcome-sign {
+  display: inline-block;
+  background: #fffaf1;
+  border: 2px solid #eaa273;
+  border-radius: 48% 44% 38% 36%;
+  padding: 0 13px 3px;
+  font: 750 33px/1.2 system-ui;
+  letter-spacing: -2px;
+}
+.welcome-sign span {
+  font-size: 20px;
+  color: #c36a43;
+  vertical-align: top;
+}
+.welcome-season {
+  font-size: 13px;
+  color: #82533a;
+  margin-top: 23px;
+}
+.welcome-letter h1 {
+  letter-spacing: 0.04em;
+  margin: 4px 0 22px;
+  font-size: clamp(27px, 3vw, 38px);
+}
+.welcome-letter form,
+.welcome-letter label {
+  display: grid;
+  align-items: stretch;
+  gap: 7px;
+}
+.welcome-letter form {
+  gap: 16px;
+}
+.welcome-letter label {
+  font-size: 14px;
+  font-weight: 650;
+}
+.welcome-letter input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 11px;
+  font-size: 16px;
+  background: #fffdfa;
+}
+.welcome-letter button {
+  border: 0;
+  border-radius: 24px;
+  background: #a94f2f;
+  color: white;
+  padding: 12px 18px;
+  font-weight: 700;
+}
+.welcome-letter button:hover:enabled {
+  background: #8f4228;
+}
+.welcome-letter button span {
+  float: right;
+}
+.welcome-letter [role="alert"] {
+  font-size: 14px;
+  color: #913c27;
+}
+@media (max-width: 700px) {
+  .welcome-room {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(155px, 27svh) auto;
+    align-content: center;
+    padding: 18px;
+    background-position: 43% center;
+  }
+  .welcome-scene img {
+    height: 100%;
+    bottom: 0;
+    left: 50%;
+  }
+  .welcome-letter {
+    width: min(100%, 400px);
+    margin: auto;
+    padding: 22px;
+  }
+  .welcome-season {
+    margin-top: 12px;
+  }
+  .welcome-letter h1 {
+    margin-bottom: 14px;
+  }
+}
