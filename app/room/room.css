@@ -1,0 +1,289 @@
+.eric-shell {
+  max-width: 1920px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: clamp(150px, 13vw, 218px) minmax(0, 1fr);
+  min-height: 100svh;
+  background: #fff2df;
+  color: #54331e;
+}
+.eric-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 24px 10px;
+  background: linear-gradient(120deg, #fff5e3, #ffdfc2);
+  border: 0;
+  border-radius: 0;
+  border-right: 1px solid #d2a884;
+}
+.eric-logo {
+  align-self: center;
+  color: #52301d;
+  background: #fffaf0;
+  border: 3px solid #efa677;
+  border-radius: 48% 44% 38% 36%;
+  padding: 2px 16px 7px;
+  font: bold clamp(32px, 4vw, 56px)/1.3 system-ui;
+  letter-spacing: -3px;
+  box-shadow: 0 4px 0 #edc49e;
+}
+.eric-logo sup {
+  color: #e89868;
+  font-size: 0.45em;
+}
+.eric-rail nav {
+  display: grid;
+  gap: 0.25rem;
+  margin: clamp(22px, 5vh, 60px) 0;
+}
+.eric-rail nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 10%;
+  border-radius: 35px;
+  font-weight: 700;
+  color: #54331e;
+  font-size: clamp(16px, 1.45vw, 23px);
+}
+.eric-rail a[aria-current],
+.eric-rail nav a:hover {
+  background: #f5b37f;
+}
+.eric-rail nav span {
+  font-family: system-ui;
+  width: 1.3em;
+  text-align: center;
+}
+.eric-rail form {
+  margin-top: auto;
+}
+.eric-rail button {
+  font-size: 12px;
+}
+.eric-content {
+  position: relative;
+  min-width: 0;
+}
+.is-home {
+  display: flex;
+  flex-direction: column;
+}
+.room-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  min-height: 65vh;
+  background: #e9c39a url(/art/toronto.webp) center/100% 100% no-repeat;
+}
+.eric-boy {
+  position: absolute;
+  left: 44%;
+  bottom: 7%;
+  transform: translateX(-50%);
+  height: 76%;
+  max-width: 60%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 4px #5a311c44);
+}
+.eric-money {
+  position: absolute;
+  right: 2%;
+  top: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff8e9;
+  border: 1px solid #d6ab83;
+  border-radius: 40px;
+  padding: 4px 18px 4px 6px;
+  font: bold 22px/1.4 system-ui;
+  box-shadow: 0 3px 6px #69402422;
+}
+.eric-money i {
+  display: grid;
+  place-items: center;
+  border: 3px double #b97610;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff495, #efa721);
+  font: 18px Georgia;
+  color: #ba7509;
+}
+.task-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 14px;
+  background: #fff2df;
+  border-top: 2px solid #e9c7a2;
+  font-weight: 650;
+}
+.task-strip strong {
+  background: #cc7849;
+  color: white;
+  border-radius: 30px;
+  padding: 7px 24px;
+}
+.task-strip a {
+  padding: 6px;
+}
+.inner-page {
+  padding: 80px clamp(12px, 4vw, 60px) 32px;
+  background:
+    linear-gradient(#fff2dda8, #fbead5d9),
+    url(/art/toronto.webp) center/cover;
+}
+.inner-page .panel {
+  margin: 12px auto;
+  padding: clamp(14px, 2vw, 32px);
+  background: #fff7eaf5;
+}
+.room-message {
+  position: relative;
+  z-index: 2;
+  background: #fff9ea;
+  padding: 12px;
+  max-width: 75%;
+}
+.room-light,
+.window-fx {
+  position: absolute;
+  pointer-events: none;
+}
+.room-light {
+  inset: 0;
+  transition: background 3s;
+}
+.room-light.dusk {
+  background: linear-gradient(220deg, #f7a1a04a, transparent 85%);
+}
+.room-light.dawn {
+  background: linear-gradient(215deg, #f8dcc66b, #b4b5ca33);
+}
+.room-light.night {
+  background: linear-gradient(230deg, #142449a8, #422c391f 82%);
+}
+.window-fx {
+  overflow: hidden;
+  left: 55%;
+  right: 4%;
+  top: 2%;
+  height: 49%;
+}
+.window-fx b {
+  position: absolute;
+  top: -10%;
+  height: 4px;
+  width: 4px;
+  background: white;
+  border-radius: 50%;
+  animation: weather-fall linear infinite;
+}
+.window-fx.rain b {
+  width: 1px;
+  height: 13px;
+  opacity: 0.6;
+}
+@keyframes weather-fall {
+  to {
+    top: 105%;
+    transform: translateX(-12px);
+  }
+}
+.dressed,
+.dressed .scene {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  height: 100%;
+}
+.dressed .scene:before {
+  display: none;
+}
+.dressed .temp {
+  left: 12px;
+  right: auto;
+}
+.dressed .character {
+  height: 76%;
+  bottom: 7%;
+  left: 44%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .window-fx b {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .eric-shell {
+    display: flex;
+    flex-direction: column;
+  }
+  .eric-rail {
+    padding: 8px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+  .eric-logo {
+    font-size: 28px;
+  }
+  .eric-rail nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-around;
+    margin: 8px 0 0;
+    gap: 0;
+  }
+  .eric-rail nav a {
+    font-size: 14px;
+    padding: 6px 3px;
+    display: block;
+  }
+  .eric-rail nav span {
+    display: none;
+  }
+  .eric-rail form {
+    grid-area: 1/3;
+  }
+  .is-home {
+    flex: 1;
+  }
+  .room-stage {
+    min-height: 52vh;
+    background-size: cover;
+  }
+  .eric-boy {
+    height: 62%;
+    left: 46%;
+  }
+  .task-strip {
+    justify-content: center;
+  }
+  .task-strip strong {
+    padding: 4px 9px;
+  }
+  .task-strip a {
+    font-size: 13px;
+  }
+  .eric-money {
+    font-size: 16px;
+    top: 10px;
+  }
+  .inner-page {
+    padding-top: 56px;
+  }
+}
+@media (max-width: 700px) {
+  .eric-rail nav svg {
+    display: none;
+  }
+}

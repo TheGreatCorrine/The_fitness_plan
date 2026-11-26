@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Scene } from "../rewards/scene";
 import { randomUUID } from "node:crypto";
 import { requireRole, client } from "../../lib/supabase/server";
-import { signOut } from "../login/actions";
+import { Shell } from "./shell";
+import { WindowLight } from "./window";
 import { items } from "../../lib/rules";
 import { purchase, submit } from "../economy/actions";
 import { Ledger } from "../economy/history";
@@ -15,7 +16,7 @@ const states: Record<string, string> = {
 export default async function Room({
   searchParams,
 }: {
-  searchParams: Promise<{ message?: string }>;
+  searchParams: Promise<{ message?: string; tab?: string; task?: string }>;
 }) {
   const p = await requireRole("player"),
     db = await client();
@@ -51,32 +52,61 @@ export default async function Room({
       month: "2-digit",
       day: "2-digit",
     }).format(new Date());
-  const { message } = await searchParams;
+  const { message, tab = "home", task } = await searchParams;
+  const worn = new Set(outfits.data.map((x) => String(x.item_id)));
   return (
-    <main className="live">
-      <header className="top">
-        <h1>小张的卧室</h1>
-        <div className="wallet">🪙 {wallet.data.available}</div>
-        <form action={signOut}>
-          <button>退出登录</button>
-        </form>
-        <Link href="/room/collection">衣柜 · 来信 · 兑奖</Link>
-      </header>
-      {message && <p role="status">{message}</p>}
-      <div className="homegrid">
-        <section className="frame">
-          <Scene
-            owned={owned}
-            worn={new Set(outfits.data.map((x) => String(x.item_id)))}
-          />
-        </section>
+    <Shell tab={tab} balance={wallet.data.available}>
+      {message && (
+        <p className="room-message" role="status">
+          {message}
+        </p>
+      )}
+      {tab !== "tasks" && tab !== "shop" && (
+        <>
+          <div className="room-stage">
+            <WindowLight />
+            {worn.size ? (
+              <div className="dressed">
+                <Scene owned={owned} worn={worn} />
+              </div>
+            ) : (
+              <img className="eric-boy" src="/art/eric.webp" alt="小张" />
+            )}
+          </div>
+          <footer className="task-strip">
+            <strong>任务</strong>
+            {[
+              ["gym", "健身打卡", "健身房运动"],
+              ["dinner", "健康饮食", "健康晚餐"],
+              ["steps", "步行打卡", "每日八千步"],
+            ].map(([key, label, name]) => {
+              const done = history.data.some(
+                (c) =>
+                  c.activity_date === today &&
+                  c.status !== "rejected" &&
+                  (
+                    c.task_rule_versions as unknown as {
+                      tasks: { name: string };
+                    }
+                  ).tasks.name === name,
+              );
+              return (
+                <Link key={key} href={"/room?tab=tasks&task=" + key}>
+                  {done ? "☑" : "□"}　{label}
+                </Link>
+              );
+            })}
+          </footer>
+        </>
+      )}
+      {tab === "tasks" && (
         <section className="panel">
           <h2>今日打卡</h2>
           <form action={submit}>
             <input type="hidden" name="attempt" value={randomUUID()} />
             <label>
               任务
-              <select name="task">
+              <select name="task" defaultValue={task}>
                 <option value="gym">健身 ≥30 分钟</option>
                 <option value="dinner">健康晚餐</option>
                 <option value="steps">步数 ≥8,000</option>
@@ -108,71 +138,78 @@ export default async function Room({
             <button>提交给女友审核</button>
           </form>
         </section>
-      </div>
-      <section className="panel">
-        <h2>装备小铺</h2>
-        <p>每件限购一次，永久保留。装备购买后不可退款。</p>
-        <div className="products">
-          {items.map((info) => {
-            const item = catalog.data.find((it) => it.id === info.id);
-            if (!item) return null;
-            const missing =
-              item.requires_item && !owned.has(item.requires_item);
-            return (
-              <article key={item.id}>
-                <img
-                  className="iconart"
-                  src={"/art/" + item.id + ".webp"}
-                  alt=""
-                />
-                <div>
-                  <strong>{item.name}</strong>
-                  <small>
-                    {info.effect} · {item.price} 金币
-                  </small>
-                </div>
-                <form action={purchase}>
-                  <input type="hidden" name="item" value={item.id} />
-                  <button
-                    disabled={
-                      owned.has(item.id) ||
-                      missing ||
-                      wallet.data.available < item.price
+      )}
+      {tab === "shop" && (
+        <section className="panel">
+          <h2>装备小铺</h2>
+          <p>每件限购一次，永久保留。装备购买后不可退款。</p>
+          <div className="products">
+            {items.map((info) => {
+              const item = catalog.data.find((it) => it.id === info.id);
+              if (!item) return null;
+              const missing =
+                item.requires_item && !owned.has(item.requires_item);
+              return (
+                <article key={item.id}>
+                  <img
+                    className="iconart"
+                    src={"/art/" + item.id + ".webp"}
+                    alt=""
+                  />
+                  <div>
+                    <strong>{item.name}</strong>
+                    <small>
+                      {info.effect} · {item.price} 金币
+                    </small>
+                  </div>
+                  <form action={purchase}>
+                    <input type="hidden" name="item" value={item.id} />
+                    <button
+                      disabled={
+                        owned.has(item.id) ||
+                        missing ||
+                        wallet.data.available < item.price
+                      }
+                    >
+                      {owned.has(item.id)
+                        ? "已拥有"
+                        : missing
+                          ? "需基础哑铃"
+                          : wallet.data.available < item.price
+                            ? "余额不足"
+                            : "购买"}
+                    </button>
+                  </form>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+      {tab === "tasks" && (
+        <section className="panel">
+          <h2>最近打卡</h2>
+          {history.data.length ? (
+            history.data.map((c) => (
+              <p key={c.id}>
+                {c.activity_date}　
+                {
+                  (
+                    c.task_rule_versions as unknown as {
+                      tasks: { name: string };
                     }
-                  >
-                    {owned.has(item.id)
-                      ? "已拥有"
-                      : missing
-                        ? "需基础哑铃"
-                        : wallet.data.available < item.price
-                          ? "余额不足"
-                          : "购买"}
-                  </button>
-                </form>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-      <section className="panel">
-        <h2>最近打卡</h2>
-        {history.data.length ? (
-          history.data.map((c) => (
-            <p key={c.id}>
-              {c.activity_date}　
-              {
-                (c.task_rule_versions as unknown as { tasks: { name: string } })
-                  .tasks.name
-              }
-              　{states[c.status]} · {c.reward_snapshot.coins} 金币
-              {c.review_note && " · " + c.review_note}
-            </p>
-          ))
-        ) : (
-          <p>还没有打卡记录。</p>
-        )}
-      </section>
-      <Ledger />
-    </main>
+                  ).tasks.name
+                }
+                　{states[c.status]} · {c.reward_snapshot.coins} 金币
+                {c.review_note && " · " + c.review_note}
+              </p>
+            ))
+          ) : (
+            <p>还没有打卡记录。</p>
+          )}
+        </section>
+      )}
+      {tab === "shop" && <Ledger />}
+    </Shell>
   );
 }

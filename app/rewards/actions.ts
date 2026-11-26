@@ -10,13 +10,25 @@ async function run(
   await requireRole(role);
   const db = await client();
   const { error } = await db.rpc(name, args);
-  const path = role === "admin" ? "/sponsor/rewards" : "/room/collection";
+  const path =
+    role === "admin"
+      ? "/sponsor/rewards"
+      : "/room/collection?tab=" +
+        (name === "wear_item"
+          ? "dress"
+          : name === "manage_letter"
+            ? "mail"
+            : "cash");
   const message = error
     ? error.code === "P0001"
       ? error.message
       : "操作未确认，请刷新后检查记录。"
     : success;
-  redirect(path + "?message=" + encodeURIComponent(message));
+  redirect(
+    path +
+      (role === "player" ? "&message=" : "?message=") +
+      encodeURIComponent(message),
+  );
 }
 const val = (f: FormData, k: string) => String(f.get(k) ?? "");
 export async function dress(f: FormData) {
