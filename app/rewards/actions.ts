@@ -17,7 +17,7 @@ async function run(
         (name === "wear_item"
           ? "dress"
           : name === "manage_letter"
-            ? "mail"
+            ? "mail&id=" + encodeURIComponent(String(args.p_id))
             : "cash");
   const message = error
     ? error.code === "P0001"

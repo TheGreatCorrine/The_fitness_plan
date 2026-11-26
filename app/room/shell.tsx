@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { signOut } from "../login/actions";
 import "./room.css";
+import "./interiors.css";
 const paths: Record<string, string> = {
   home: "M2 11 12 3l10 8 M5 10v11h5v-7h4v7h5V10",
   tasks: "M5 4h14v17H5z M9 2v4m6-4v4 M8 13l3 3 5-6",

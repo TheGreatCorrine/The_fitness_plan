@@ -16,7 +16,12 @@ const states: Record<string, string> = {
 export default async function Room({
   searchParams,
 }: {
-  searchParams: Promise<{ message?: string; tab?: string; task?: string }>;
+  searchParams: Promise<{
+    message?: string;
+    tab?: string;
+    task?: string;
+    category?: string;
+  }>;
 }) {
   const p = await requireRole("player"),
     db = await client();
@@ -52,7 +57,7 @@ export default async function Room({
       month: "2-digit",
       day: "2-digit",
     }).format(new Date());
-  const { message, tab = "home", task } = await searchParams;
+  const { message, tab = "home", task, category = "all" } = await searchParams;
   const worn = new Set(outfits.data.map((x) => String(x.item_id)));
   return (
     <Shell tab={tab} balance={wallet.data.available}>
@@ -100,89 +105,124 @@ export default async function Room({
         </>
       )}
       {tab === "tasks" && (
-        <section className="panel">
-          <h2>今日打卡</h2>
-          <form action={submit}>
-            <input type="hidden" name="attempt" value={randomUUID()} />
-            <label>
-              任务
-              <select name="task" defaultValue={task}>
-                <option value="gym">健身 ≥30 分钟</option>
-                <option value="dinner">健康晚餐</option>
-                <option value="steps">步数 ≥8,000</option>
-              </select>
-            </label>
-            <label>
-              活动日期（多伦多）
-              <input
-                required
-                type="date"
-                name="date"
-                defaultValue={today}
-                max={today}
-              />
-            </label>
-            <label>
-              照片 · JPG / PNG / WebP · ≤3 MiB
-              <input
-                required
-                type="file"
-                name="photo"
-                accept="image/jpeg,image/png,image/webp"
-              />
-            </label>
-            <label>
-              备注
-              <input name="note" maxLength={600} />
-            </label>
-            <button>提交给女友审核</button>
-          </form>
+        <section className="game-sheet journal">
+          <h1>任务</h1>
+          <div className="journal-list">
+            {[
+              ["gym", "健身打卡", "运动满 30 分钟"],
+              ["dinner", "健康饮食", "记录今天的健康晚餐"],
+              ["steps", "步行打卡", "今天走满 8,000 步"],
+            ].map(([key, name, goal]) => (
+              <article className="journal-row" key={key}>
+                <img src={"/art/interiors/" + key + ".webp"} alt="" />
+                <div>
+                  <h2>{name}</h2>
+                  <p>{goal}</p>
+                </div>
+                <details open={task === key}>
+                  <summary>上传打卡</summary>
+                  <form action={submit}>
+                    <input type="hidden" name="attempt" value={randomUUID()} />
+                    <input type="hidden" name="task" value={key} />
+                    <label>
+                      活动日期（多伦多）
+                      <input
+                        required
+                        type="date"
+                        name="date"
+                        defaultValue={today}
+                        max={today}
+                      />
+                    </label>
+                    <label>
+                      照片 · JPG / PNG / WebP · ≤3 MiB
+                      <input
+                        required
+                        type="file"
+                        name="photo"
+                        accept="image/jpeg,image/png,image/webp"
+                      />
+                    </label>
+                    <label>
+                      备注
+                      <input name="note" maxLength={600} />
+                    </label>
+                    <button>提交给女友审核</button>
+                  </form>
+                </details>
+              </article>
+            ))}
+          </div>
         </section>
       )}
       {tab === "shop" && (
-        <section className="panel">
-          <h2>装备小铺</h2>
+        <section className="game-sheet boutique">
+          <h1>商店</h1>
+          <nav className="filter-pills">
+            {[
+              ["all", "全部"],
+              ["wear", "衣饰"],
+              ["gear", "装备"],
+            ].map(([id, label]) => (
+              <Link
+                key={id}
+                aria-current={category === id ? "page" : undefined}
+                href={"/room?tab=shop&category=" + id}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
           <p>每件限购一次，永久保留。装备购买后不可退款。</p>
-          <div className="products">
-            {items.map((info) => {
-              const item = catalog.data.find((it) => it.id === info.id);
-              if (!item) return null;
-              const missing =
-                item.requires_item && !owned.has(item.requires_item);
-              return (
-                <article key={item.id}>
-                  <img
-                    className="iconart"
-                    src={"/art/" + item.id + ".webp"}
-                    alt=""
-                  />
-                  <div>
-                    <strong>{item.name}</strong>
-                    <small>
-                      {info.effect} · {item.price} 金币
-                    </small>
-                  </div>
-                  <form action={purchase}>
-                    <input type="hidden" name="item" value={item.id} />
-                    <button
-                      disabled={
-                        owned.has(item.id) ||
-                        missing ||
-                        wallet.data.available < item.price
-                      }
-                    >
-                      {owned.has(item.id)
-                        ? "已拥有"
-                        : missing
-                          ? "需基础哑铃"
-                          : wallet.data.available < item.price
-                            ? "余额不足"
-                            : "购买"}
-                    </button>
-                  </form>
-                </article>
-              );
-            })}
+          <div className="boutique-grid">
+            {items
+              .filter((i) =>
+                category === "wear"
+                  ? !!i.layer
+                  : category === "gear"
+                    ? !i.layer
+                    : true,
+              )
+              .map((info) => {
+                const item = catalog.data.find((it) => it.id === info.id);
+                if (!item) return null;
+                const missing =
+                  item.requires_item && !owned.has(item.requires_item);
+                return (
+                  <article key={item.id}>
+                    <img
+                      className="wares-art"
+                      src={"/art/interiors/" + item.id + ".webp"}
+                      alt=""
+                    />
+                    <div>
+                      <strong>{item.name}</strong>
+                      <small>{info.effect}</small>
+                    </div>
+                    <b className="price">
+                      <i aria-label="金币">★</i> {item.price}
+                    </b>
+                    <form action={purchase}>
+                      <input type="hidden" name="item" value={item.id} />
+                      <button
+                        disabled={
+                          owned.has(item.id) ||
+                          missing ||
+                          wallet.data.available < item.price
+                        }
+                      >
+                        {owned.has(item.id)
+                          ? "已拥有"
+                          : missing
+                            ? "需基础哑铃"
+                            : wallet.data.available < item.price
+                              ? "余额不足"
+                              : "购买"}
+                      </button>
+                    </form>
+                  </article>
+                );
+              })}
           </div>
         </section>
       )}

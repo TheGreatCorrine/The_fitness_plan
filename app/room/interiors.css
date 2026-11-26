@@ -1,0 +1,298 @@
+.inner-page {
+  background:
+    linear-gradient(110deg, #fff1db66, #ffdebc66),
+    url(/art/toronto.webp) center/cover fixed;
+  padding: 76px clamp(14px, 3vw, 54px) 48px;
+}
+.game-sheet {
+  --seam: #dfb48b;
+  --ink: #603820;
+  color: var(--ink);
+  background: #fff5e6f5;
+  border: 2px solid var(--seam);
+  border-radius: 26px;
+  padding: clamp(16px, 2.4vw, 36px);
+  box-shadow:
+    0 7px 0 #ac774c44,
+    inset 0 0 0 4px #fffcf4;
+  max-width: 1300px;
+  margin: auto;
+}
+.game-sheet h1,
+.game-sheet h2,
+.game-sheet h3 {
+  font-family: system-ui, "PingFang SC", sans-serif;
+  letter-spacing: 0;
+}
+.game-sheet h1 {
+  font-size: clamp(25px, 3vw, 40px);
+  margin-bottom: 20px;
+}
+.game-sheet h2 {
+  font-size: clamp(17px, 1.6vw, 24px);
+}
+.game-sheet button,
+.journal-row summary,
+.hangers a {
+  background: #ae542e;
+  color: white;
+  border: 1px solid #a35232;
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-weight: 650;
+}
+.game-sheet button:disabled {
+  background: #e6d6c1;
+  color: #685748;
+  border-color: #cfbba6;
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.filter-pills a,
+.post-list a {
+  border-radius: 18px;
+  background: #fffaf0;
+  border: 1px solid var(--seam);
+  padding: 6px 17px;
+}
+.filter-pills a[aria-current],
+.post-list a[aria-current] {
+  background: #ffcda0;
+}
+.journal-list,
+.post-list,
+.cash-history {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.journal-row {
+  display: grid;
+  grid-template-columns: minmax(80px, 18%) 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 20px;
+  background: #fff9ef;
+  border: 1px solid var(--seam);
+  border-radius: 20px;
+}
+.journal-row img {
+  width: 100%;
+  max-height: 135px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.journal-row details[open] {
+  grid-column: 1/-1;
+}
+.journal-row summary {
+  width: max-content;
+  cursor: pointer;
+}
+.journal-row form,
+.cash-ticket form {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+}
+.game-sheet label {
+  display: grid;
+  gap: 3px;
+}
+.game-sheet input {
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #d1ae90;
+  border-radius: 9px;
+  background: #fffdfa;
+}
+.journal-row form {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  align-items: end;
+}
+.boutique-grid,
+.hangers,
+.album-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.boutique-grid article,
+.hangers form,
+.stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  background: #fffbf1;
+  border: 1px solid var(--seam);
+  padding: 14px;
+  border-radius: 20px;
+  box-shadow: 0 3px #dab79377;
+}
+.wares-art,
+.hangers img {
+  width: 100%;
+  aspect-ratio: 1.2;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.price i {
+  font: 14px/22px system-ui;
+  border-radius: 50%;
+  background: #ffce55;
+  color: #986017;
+  border: 2px double #bd8123;
+  width: 24px;
+}
+.fitting-room,
+.album-layout,
+.post-desk,
+.cash-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 18px;
+}
+.mirror {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: url(/art/toronto.webp) center/cover;
+  border: 7px double #bd8d60;
+  border-radius: 45% 45% 18px 18px;
+}
+.mirror-boy {
+  height: 320px;
+  max-width: 85%;
+  object-fit: contain;
+}
+.mirror .scene {
+  align-self: stretch;
+  background: transparent;
+}
+.mirror .scene:before {
+  display: none;
+}
+.hangers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.hangers a {
+  font-size: 13px;
+}
+.album-layout,
+.post-desk {
+  grid-template-columns: minmax(150px, 0.58fr) minmax(0, 1.5fr);
+}
+.album-cover,
+.cash-ticket {
+  align-self: start;
+  background: #ffe8cd;
+  border: 1px solid var(--seam);
+  padding: 18px;
+  border-radius: 20px;
+  text-align: center;
+}
+.album-cover img,
+.cash-ticket img,
+.post-list img {
+  max-height: 225px;
+  width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.album-pages {
+  margin: 0;
+  padding: 18px;
+  border: 5px double #daba99;
+  background: linear-gradient(90deg, #fff8e9 47%, #ead4b8 50%, #fffaef 53%);
+  border-radius: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+}
+.stamp img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+.stamp.locked img {
+  filter: sepia(1);
+  opacity: 0.5;
+}
+.post-list a {
+  overflow-wrap: anywhere;
+}
+.stationery,
+.cash-history {
+  padding: clamp(15px, 3vw, 38px);
+  border: 1px solid var(--seam);
+  border-radius: 16px;
+  background: repeating-linear-gradient(#fffaf0 0 31px, #e9dbc7 32px);
+}
+.stationery form {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.stationery .letter-body {
+  width: 100%;
+  white-space: pre-wrap;
+}
+.cash-ticket progress {
+  width: 90%;
+  accent-color: #bd6939;
+}
+.cash-history p {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--seam);
+}
+@media (max-width: 760px) {
+  .inner-page {
+    padding: 64px 10px 24px;
+  }
+  .fitting-room,
+  .album-layout,
+  .post-desk,
+  .cash-layout {
+    grid-template-columns: 1fr;
+  }
+  .mirror {
+    min-height: 240px;
+  }
+  .mirror-boy {
+    height: 215px;
+  }
+  .album-cover img,
+  .post-list img,
+  .cash-ticket img {
+    height: 110px;
+  }
+  .journal-row {
+    padding: 10px;
+    gap: 8px;
+    grid-template-columns: 64px 1fr;
+  }
+  .journal-row details {
+    grid-column: 1/-1;
+  }
+  .boutique-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .boutique-grid article {
+    padding: 8px;
+  }
+}
